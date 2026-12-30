@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio Masol Cartagena</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://masol-laboratorio.seguridadmasolcartagena.workers.dev; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="lab.css"></head>
+<body>
+<header><div><span class="marca">Masol Cartagena Biofuel</span><h1>Laboratorio</h1></div><p id="estado" role="status">Cargando…</p></header>
+<main id="app" hidden>
+<aside aria-label="Series">
+ <section><h2>Series</h2><ul id="series"></ul><p id="vacio" class="nota">Añade una serie o abre una vista.</p></section>
+ <section><h2>Añadir</h2>
+  <label>Buscar<input id="busca" type="search" placeholder="agua salida 390, DQO SE…" autocomplete="off"></label><ul id="hallados" hidden></ul>
+  <label>Área<select id="area"></select></label><label>Punto o equipo<select id="hoja"></select></label>
+  <label id="lp">Muestra<select id="punto"></select></label><label>Parámetro<select id="param"></select></label>
+  <button id="anadir" class="pri">Añadir serie</button></section>
+ <section><h2>Vistas</h2><ul id="vistas"></ul><button id="guardar">Guardar esta vista</button></section>
+</aside>
+<div id="panel">
+ <div class="barra" role="toolbar" aria-label="Periodo">
+  <div class="grupo" id="periodos"></div>
+  <label class="fecha">Desde<input type="date" id="desde"></label><label class="fecha">Hasta<input type="date" id="hasta"></label>
+  <label class="tic"><input type="checkbox" id="vMedia" checked>Mediana móvil</label><label class="tic"><input type="checkbox" id="vTend">Tendencia</label><label class="tic"><input type="checkbox" id="vLim" checked>Límites</label>
+ </div>
+ <div id="graficas"></div>
+ <section id="resumen" hidden><div class="cab"><h2>Resumen del periodo</h2><div><button id="enlace">Copiar enlace</button> <button id="png">Imagen</button> <button id="csv">Datos (CSV)</button></div></div><div class="desliza"><table id="tabla"></table></div>
+  <details><summary>Ver los datos</summary><div class="desliza alto"><table id="datos"></table></div></details></section>
+ <section id="ia" hidden><div class="cab"><h2>Preguntar sobre estos datos</h2><span id="uso" class="nota"></span></div>
+  <div id="charla" aria-live="polite"></div><div class="grupo" id="ideas"></div>
+  <form id="fia"><textarea id="pregunta" rows="2" maxlength="1000" placeholder="¿Desde cuándo sube la contaminación total a la salida de la 390S1?"></textarea><button class="pri">Preguntar</button></form>
+  <p class="nota">Se envían a ChatGPT las series y el periodo que tienes en pantalla. Contrasta la respuesta antes de decidir.</p></section>
+</div></main>
+<div id="aviso" role="status" hidden></div>
+<script src="unir.js"></script><script src="lab.js"></script></body></html>
