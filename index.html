@@ -25,10 +25,10 @@
  <div id="graficas"></div>
  <section id="resumen" hidden><div class="cab"><h2>Resumen del periodo</h2><div><button id="enlace">Copiar enlace</button> <button id="png">Imagen</button> <button id="csv">Datos (CSV)</button></div></div><div class="desliza"><table id="tabla"></table></div>
   <details><summary>Ver los datos</summary><div class="desliza alto"><table id="datos"></table></div></details></section>
- <section id="ia" hidden><div class="cab"><h2>Preguntar sobre estos datos</h2><span id="uso" class="nota"></span></div>
-  <div id="charla" aria-live="polite"></div><div class="grupo" id="ideas"></div>
-  <form id="fia"><textarea id="pregunta" rows="2" maxlength="1000" placeholder="¿Desde cuándo sube la contaminación total a la salida de la 390S1?"></textarea><button class="pri">Preguntar</button></form>
-  <p class="nota">Se envían a ChatGPT las series y el periodo que tienes en pantalla. Contrasta la respuesta antes de decidir.</p></section>
+ <section id="ia" hidden><div class="cab"><h2>Analizar con Copilot</h2></div>
+  <form id="fia"><textarea id="pregunta" rows="2" maxlength="1000" aria-label="Pregunta" placeholder="¿Desde cuándo sube la contaminación total a la salida de la 390S1?"></textarea><button class="pri">Copiar y abrir Copilot</button></form>
+  <div class="grupo" id="ideas"></div>
+  <p class="nota">Copia tu pregunta con los datos que tienes en pantalla y abre Copilot. Pégalo allí con Ctrl+V y envíalo. Entra con tu cuenta de Masol y no lo pegues en otras herramientas de IA.</p></section>
 </div></main>
 <div id="aviso" role="status" hidden></div>
 <script src="unir.js"></script><script src="lab.js"></script></body></html>
