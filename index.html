@@ -2,9 +2,38 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio Masol Cartagena</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://masol-laboratorio.seguridadmasolcartagena.workers.dev; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="lab.css"></head>
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="lab.css?v=270102"></head>
 <body>
-<header><div><span class="marca">Masol Cartagena Biofuel</span><h1>Laboratorio</h1></div><p id="estado" role="status">Cargando…</p></header>
+<header><div><span class="marca">Masol Cartagena Biofuel</span><h1>Laboratorio</h1></div><div class="dcha"><p id="estado" role="status">Cargando…</p><div id="yo" hidden><span id="quien"></span><button id="bUsuarios" hidden>Usuarios</button><button id="bClave">Cambiar contraseña</button><button id="bSalir">Salir</button></div></div></header>
+<div id="puerta" hidden>
+<form id="fEntrar" hidden><h2>Entrar</h2>
+ <label>Usuario<input id="eUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+ <label>Contraseña<input id="eClave" type="password" autocomplete="current-password" required></label>
+ <label id="lCodigo" hidden>Código de verificación<input id="eCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+ <p class="mensaje" role="alert"></p><button class="pri">Entrar</button>
+ <p class="nota">Si has olvidado la contraseña, pide otra a un administrador.</p></form>
+<form id="fClave" hidden><h2>Cambiar contraseña</h2><p class="nota">Elige una que solo conozcas tú, de 12 caracteres o más.</p>
+ <label>Contraseña actual o temporal<input id="cActual" type="password" autocomplete="current-password" required></label>
+ <label>Contraseña nueva<input id="cNueva" type="password" autocomplete="new-password" required></label>
+ <label>Repite la contraseña nueva<input id="cOtra" type="password" autocomplete="new-password" required></label>
+ <p class="mensaje" role="alert"></p><div class="grupo"><button class="pri">Guardar</button><button type="button" id="cVolver">Cancelar</button></div></form>
+<form id="fInicio" hidden><h2>Crear el administrador</h2><p class="nota">Solo para la puesta en marcha o para recuperar el acceso.</p>
+ <label>Código de inicio<input id="iCodigo" type="password" autocomplete="off" required></label>
+ <label>Nombre completo<input id="iNombre" autocomplete="name" required></label>
+ <label>Usuario<input id="iUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido" required></label>
+ <label>Contraseña<input id="iClave" type="password" autocomplete="new-password" required></label>
+ <label>Repite la contraseña<input id="iOtra" type="password" autocomplete="new-password" required></label>
+ <p class="mensaje" role="alert"></p><button class="pri">Crear</button></form>
+<form id="fMovil" hidden><h2>Vincular tu móvil</h2><p>Los administradores entran también con un código del móvil. Escanea esta imagen con una app de autenticación, como Microsoft Authenticator.</p>
+ <img id="iQr" alt="Código QR para la app de autenticación"><p class="nota">Si no puedes escanearlo, escribe esta clave en la app:</p><code id="iSecreto"></code>
+ <label>Código de seis cifras que muestra la app<input id="mCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+ <p class="mensaje" role="alert"></p><div class="grupo"><button class="pri">Confirmar</button><button type="button" id="mVolver">Cancelar</button></div></form>
+<section id="pUsuarios" hidden><div class="cab"><h2>Usuarios</h2><button id="uVolver">Ver las gráficas</button></div>
+ <div id="uEntrega" hidden><p><b>Entrega estos datos a la persona.</b> La contraseña solo se muestra ahora, caduca en 7 días y habrá que cambiarla al entrar.</p><pre id="uDato"></pre><div class="grupo"><button class="pri" id="uCopiar">Copiar</button><button id="uListo">Hecho</button></div></div>
+ <form id="fAlta"><h3>Añadir un usuario</h3><div class="fila"><label>Nombre completo<input id="nNombre" autocomplete="off" required></label><label>Usuario<input id="nUsuario" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><div class="campo">Plantas<div id="uPlantas"></div></div><button class="pri">Añadir</button></div><p class="mensaje" role="alert"></p></form>
+ <div class="desliza"><table id="uTabla"></table></div>
+ <details><summary>Registro de accesos</summary><div class="desliza alto"><table id="uAccesos"></table></div></details></section>
+</div>
 <main id="app" hidden>
 <aside aria-label="Series">
  <section><h2>Series</h2><ul id="series"></ul><p id="vacio" class="nota">Añade una serie o abre una vista.</p></section>
@@ -31,4 +60,4 @@
   <p class="nota">Copia tu pregunta con los datos que tienes en pantalla y abre Copilot. Pégalo allí con Ctrl+V y envíalo. Entra con tu cuenta de Masol y no lo pegues en otras herramientas de IA.</p></section>
 </div></main>
 <div id="aviso" role="status" hidden></div>
-<script src="unir.js"></script><script src="lab.js"></script></body></html>
+<script src="qr.js?v=270102"></script><script src="acceso.js?v=270102"></script><script src="unir.js"></script><script src="lab.js?v=270102"></script></body></html>
