@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laboratorio Masol Cartagena</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Laboratorio Masol</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://masol-laboratorio.seguridadmasolcartagena.workers.dev; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="lab.css?v=270102"></head>
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="lab.css?v=270103"></head>
 <body>
-<header><div><span class="marca">Masol Cartagena Biofuel</span><h1>Laboratorio</h1></div><div class="dcha"><p id="estado" role="status">Cargando…</p><div id="yo" hidden><span id="quien"></span><button id="bUsuarios" hidden>Usuarios</button><button id="bClave">Cambiar contraseña</button><button id="bSalir">Salir</button></div></div></header>
+<header><div><span class="marca" id="marca">Masol</span><h1>Laboratorio</h1></div><select id="planta" aria-label="Planta" hidden></select><div class="dcha"><p id="estado" role="status">Cargando…</p><div id="yo" hidden><span id="quien"></span><button id="bUsuarios" hidden>Usuarios</button><button id="bClave">Cambiar contraseña</button><button id="bSalir">Salir</button></div></div></header>
 <div id="puerta" hidden>
 <form id="fEntrar" hidden><h2>Entrar</h2>
  <label>Usuario<input id="eUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
@@ -41,7 +41,7 @@
   <label>Dibujar en<select id="destino"></select></label>
   <label>Buscar<input id="busca" type="search" placeholder="agua salida 390, DQO SE…" autocomplete="off"></label><ul id="hallados" hidden></ul>
   <label>Área<select id="area"></select></label><label>Punto o equipo<select id="hoja"></select></label>
-  <label id="lp">Muestra<select id="punto"></select></label><label>Parámetro<select id="param"></select></label>
+  <label id="lp">Muestra<select id="punto"></select></label><label id="lm" hidden>Materia prima<select id="materia"></select></label><label>Parámetro<select id="param"></select></label>
   <button id="anadir" class="pri">Añadir serie</button></section>
  <section><h2>Vistas</h2><ul id="vistas"></ul><button id="guardar">Guardar esta vista</button></section>
 </aside>
@@ -55,9 +55,10 @@
  <section id="resumen" hidden><div class="cab"><h2>Resumen del periodo</h2><div><button id="enlace">Copiar enlace</button> <button id="png">Imagen</button> <button id="csv">Datos (CSV)</button></div></div><div class="desliza"><table id="tabla"></table></div>
   <details><summary>Ver los datos</summary><div class="desliza alto"><table id="datos"></table></div></details></section>
  <section id="ia" hidden><div class="cab"><h2>Analizar con Copilot</h2></div>
-  <form id="fia"><textarea id="pregunta" rows="2" maxlength="1000" aria-label="Pregunta" placeholder="¿Desde cuándo sube la contaminación total a la salida de la 390S1?"></textarea><button class="pri">Copiar y abrir Copilot</button></form>
+  <form id="fia"><textarea id="pregunta" rows="2" maxlength="1000" aria-label="Pregunta" placeholder="¿Desde cuándo sube la contaminación total a la salida de la separadora?"></textarea><button class="pri">Copiar y abrir Copilot</button></form>
   <div class="grupo" id="ideas"></div>
   <p class="nota">Copia tu pregunta con los datos que tienes en pantalla y abre Copilot. Pégalo allí con Ctrl+V y envíalo. Entra con tu cuenta de Masol y no lo pegues en otras herramientas de IA.</p></section>
+ <section id="lectura" hidden><details><summary id="nLectura"></summary><p class="nota">Fechas que no cuadran con el año del archivo y archivos que no se han podido leer. Al corregirlos en el Excel, desaparecen de aquí.</p><ul id="avisosExcel"></ul></details></section>
 </div></main>
 <div id="aviso" role="status" hidden></div>
-<script src="qr.js?v=270102"></script><script src="acceso.js?v=270102"></script><script src="unir.js"></script><script src="lab.js?v=270102"></script></body></html>
+<script src="qr.js?v=270103"></script><script src="acceso.js?v=270103"></script><script src="unir.js?v=270103"></script><script src="lab.js?v=270103"></script></body></html>

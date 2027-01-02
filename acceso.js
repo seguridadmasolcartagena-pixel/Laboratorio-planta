@@ -19,8 +19,12 @@ const mal=(f,t)=>{const m=$(f).querySelector('.mensaje');m.textContent=t||''};
 const ocupado=async(f,fn)=>{const b=$(f).querySelector('button.pri'),t=b.textContent;b.disabled=true;b.textContent='Un momento…';mal(f,'');try{await fn()}catch(e){mal(f,dice(e))}finally{b.disabled=false;b.textContent=t}};
 function fuera(m){sesion='';yo=null;caja.set('lab_sesion','');caja.set('lab_aviso',m||'');location.reload()}
 let sigue;
-function dentro(){menu();if(yo.cambiar)return muestra('fClave');if(yo.movil)return movil();if(!yo.plantas.includes('cartagena')&&!yo.admin){$('estado').textContent=ERR.permiso;return}if(quiereUsuarios&&yo.admin){quiereUsuarios=false;usuarios()}else muestra('');sigue()}
-let quiereUsuarios=false;
+function dentro(){menu();if(yo.cambiar)return muestra('fClave');if(yo.movil)return movil();eligePlanta();if(quiereUsuarios&&yo.admin){quiereUsuarios=false;usuarios()}else muestra('');sigue()}
+let quiereUsuarios=false,planta='cartagena';
+/* cada usuario ve solo sus plantas; si tiene varias, elige en la cabecera y se recuerda en este dispositivo */
+const fija={get:()=>{try{return localStorage.getItem('lab_planta')}catch{return null}},set:v=>{try{localStorage.setItem('lab_planta',v)}catch{}}};
+function eligePlanta(){const mias=PLANTAS.filter(([k])=>yo.plantas.includes(k)),q=new URLSearchParams(location.hash.slice(1)).get('planta')||fija.get();planta=mias.some(([k])=>k===q)?q:mias[0][0];fija.set(planta);const s=$('planta');s.replaceChildren(...mias.map(([k,t])=>el('option',{value:k,textContent:t})));s.value=planta;s.hidden=mias.length<2;const n=mias.find(([k])=>k===planta)[1];$('marca').textContent=planta==='cartagena'?'Masol Cartagena Biofuel':'Masol '+n;document.title='Laboratorio Masol '+n}
+$('planta').onchange=()=>{fija.set($('planta').value);history.replaceState(null,'',location.pathname);location.reload()};
 $('fEntrar').onsubmit=e=>{e.preventDefault();ocupado('fEntrar',async()=>{const u=limpio($('eUsuario').value),p=$('eClave').value;if(!u||!p)return mal('fEntrar','Escribe tu usuario y tu contraseña.');try{const r=await pide('/entrar',{usuario:u,prueba:await estira(u,p),codigo:$('lCodigo').hidden?'':$('eCodigo').value});sesion=r.sesion;caja.set('lab_sesion',sesion);yo=r.usuario;if(!yo.cambiar)$('eClave').value='';dentro()}catch(x){if(x.message!=='codigo')throw x;$('lCodigo').hidden=false;$('eCodigo').required=true;$('eCodigo').focus();mal('fEntrar','Escribe el código de seis cifras de tu app de autenticación.')}finally{$('eCodigo').value=''}})};
 $('fClave').onsubmit=e=>{e.preventDefault();ocupado('fClave',async()=>{const a=$('cActual').value,n=$('cNueva').value,m=n!==$('cOtra').value?'Las dos contraseñas nuevas no coinciden.':floja(n,yo.usuario);if(m)return mal('fClave',m);await pide('/clave',{actual:await estira(yo.usuario,a),nueva:await estira(yo.usuario,n)});yo.cambiar=false;$('fClave').reset();$('eClave').value='';avisa('Contraseña cambiada.');dentro()})};
 $('cVolver').onclick=()=>{$('fClave').reset();mal('fClave','');yo.cambiar?salir():muestra('')};
@@ -56,7 +60,7 @@ $('nNombre').oninput=()=>{const a=$('nNombre').value.normalize('NFD').replace(/[
 /* ── actividad: la sesión se cierra sola tras 30 minutos sin usar la herramienta (15 el administrador) ── */
 let uso=Date.now(),pulso=Date.now();for(const t of['pointerdown','keydown','wheel','touchstart'])addEventListener(t,()=>uso=Date.now(),{passive:true});
 setInterval(()=>{if(!yo)return;const q=Date.now()-uso;if(q>(yo.admin?15:30)*6e4)return salir();if(uso>pulso&&Date.now()-pulso>24e4){pulso=Date.now();pide('/sesion').then(r=>{if(!r.usuario)fuera('sesion')}).catch(()=>{})}},15e3);
-window.LAB={pide,conUsuario:()=>!!yo,lista:()=>{listo=true;if($('puerta').hidden)$('app').hidden=false},
+window.LAB={pide,planta:()=>planta,conUsuario:()=>!!yo,lista:()=>{listo=true;if($('puerta').hidden)$('app').hidden=false},
  async abre(c){clave=c;const r=await pide('/sesion');yo=r.usuario;if(!yo&&sesion){sesion='';caja.set('lab_sesion','')}const h=location.hash.replace(/^#/,'').split('&');quiereUsuarios=h.includes('usuarios');const ini=h.includes('inicio');
   return new Promise(ok=>{sigue=()=>{$('estado').textContent='Cargando…';sigue=()=>{};ok()};$('estado').textContent='';if(ini)return muestra('fInicio');if(yo)return dentro();if(!r.exige&&!quiereUsuarios)return sigue();muestra('fEntrar');const m=caja.get('lab_aviso');caja.set('lab_aviso','');if(m)mal('fEntrar',ERR[m]||'')})}};
 })();
